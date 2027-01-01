@@ -2,6 +2,9 @@ import bpy
 from .graph import Graph, connect, f, rgb
 
 
+# 1.0「澄光」旧工程的节点组沿用原名，升级时才能与原工程里的节点组对上。
+LEGACY = '澄光 · '
+
 HEAD='人物头向量'
 KEY='灯光方向/颜色/强度'
 CAMERA='摄影机向量'
@@ -36,7 +39,7 @@ def xyz(g,x,y,z,label):
 
 def vector_basis():
     g=Graph('眼口光场',[],[(k,'Float') for k in ('光横','光高','光前','视横','视高','视前','半角横','半角高','半角前','直射','能量')]+[('灯色','Color')],
-            '世界向量进入角色面部坐标系。横轴指向角色左侧，纵轴朝上。镜面反射取视线与主光的半角。')
+            '世界向量进入角色面部坐标系。横轴指向角色左侧，纵轴朝上。镜面反射取视线与主光的半角。',prefix=LEGACY)
     head=g.external(HEAD)
     lamp=g.external(KEY)
     camera=g.external(CAMERA)
@@ -120,7 +123,7 @@ def eye_side(g):
 def warp():
     g=Graph('虹膜弹性折射',[(k,'Float') for k in ('横向','纵向','外径','传递','视差')],
             [(k,'Float') for k in ('横向','纵向','半径','角度','弧光横','弧光纵','光侧','暗边')],
-            '固定虹膜外轮廓，瞳心和纤维按深度缓动。视线控制角膜折射，半角控制镜面弧光。')
+            '固定虹膜外轮廓，瞳心和纤维按深度缓动。视线控制角膜折射，半角控制镜面弧光。',prefix=LEGACY)
     light=g.external(BASIS)
     motion=g.external(MOTION)
     side=eye_side(g)
@@ -149,7 +152,7 @@ def warp():
 def highlight():
     g=Graph('角膜半角反射',[(k,'Float') for k in ('横向','纵向','外径','弧横','弧纵','曲率')],
             [('镜面','Color'),('下缘','Float'),('天光','Float'),('亮弧','Float'),('碎光','Float')],
-            '构造凸角膜法线，与灯光和视线的半角相交。虹膜底部使用反向焦散，亮度受入射角与灯光强度共同控制。')
+            '构造凸角膜法线，与灯光和视线的半角相交。虹膜底部使用反向焦散，亮度受入射角与灯光强度共同控制。',prefix=LEGACY)
     field=g.external(BASIS)
     motion=g.external(MOTION)
     side=eye_side(g)

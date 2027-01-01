@@ -4,9 +4,9 @@ from .graph import Graph, connect
 from .vectors import xyz
 
 
-CONTROL='澄光 · 果冻眼控制'
-CACHE='澄光 · 弹性缓存'
-MODIFIER='澄光 · 果冻眼'
+CONTROL='Moli · 果冻眼控制'
+CACHE='Moli · 弹性缓存'
+MODIFIER='Moli · 果冻眼'
 MOTION_OUTPUTS=('瞳心横','瞳心纵','反光横','反光纵','形变','闪烁')
 CHANNELS=('px','py','gx','gy','squash','shine','ix','iy')
 PROPS={

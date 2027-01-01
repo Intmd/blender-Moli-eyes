@@ -1,10 +1,10 @@
 bl_info = {
-    'name': '澄光 · 果冻眼 | Jelly Eyes',
+    'name': 'Moli · 果冻眼 | Jelly Eyes',
     'author': 'Codex',
     'version': (2, 0, 0),
     'blender': (5, 3, 0),
     'location': '3D 视图 > N > 果冻眼',
-    'description': '按活动材质绑定双眼、瞳心和高光的分层弹性动效，兼容澄光旧版工程',
+    'description': '按活动材质绑定双眼、瞳心和高光的分层弹性动效，兼容 1.0 旧版工程',
     'category': 'Animation',
 }
 
@@ -51,7 +51,7 @@ def bind(context,material=None,auto_glints=True):
 def bind_legacy(context):
     scene=context.scene
     face=scene.objects.get('016_HL')
-    if not legacy_source(face):raise ValueError('当前工程不包含旧版澄光向量材质')
+    if not legacy_source(face):raise ValueError('当前工程不包含 1.0 旧版向量材质')
     for group in (vectors.KEY,vectors.HEAD,vectors.CAMERA,vectors.FACE_LIGHT):
         if group not in bpy.data.node_groups:raise ValueError('缺少节点组 '+group)
     if '灯光控制' not in scene.objects:raise ValueError('场景缺少灯光控制')
@@ -65,7 +65,7 @@ def bind_legacy(context):
         material=slot.material
         nodes=material.node_tree.nodes
         group=next((n for n in nodes if n.type=='GROUP' and n.node_tree and n.node_tree.name.startswith('澄光 · ')),None)
-        if not group or material.library:raise ValueError('请使用澄光第一版的 '+slot.name+' 材质')
+        if not group or material.library:raise ValueError('请使用 1.0 旧版的 '+slot.name+' 材质')
         previous.append((group,group.node_tree,group.label,group.width,nodes.active))
     prior_groups=set(bpy.data.node_groups)
     try:
@@ -226,11 +226,11 @@ def material_picker(layout,context):
     op=row.operator('yyb_jelly.bind',text='绑定当前材质  '+active.name,icon='LINKED')
     op.auto_glints=auto
     if legacy_source(obj):
-        layout.operator('yyb_jelly.bind',text='同时升级旧版澄光向量材质',icon='NODETREE').legacy=True
+        layout.operator('yyb_jelly.bind',text='同时升级 1.0 旧版向量材质',icon='NODETREE').legacy=True
 
 
 class YYBJELLY_PT_controls(bpy.types.Panel):
-    bl_label='澄光 · 果冻眼'
+    bl_label='Moli · 果冻眼'
     bl_idname='YYBJELLY_PT_controls'
     bl_space_type='VIEW_3D'
     bl_region_type='UI'
@@ -319,7 +319,7 @@ class YYBJELLY_PT_lighting(bpy.types.Panel):
 
 
 class YYBJELLY_PT_material(bpy.types.Panel):
-    bl_label='澄光 · 果冻眼'
+    bl_label='Moli · 果冻眼'
     bl_idname='YYBJELLY_PT_material'
     bl_space_type='PROPERTIES'
     bl_region_type='WINDOW'

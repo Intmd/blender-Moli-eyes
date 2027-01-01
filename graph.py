@@ -25,8 +25,8 @@ def accent(node, color):
 
 
 class Graph:
-    def __init__(self,name,params,outputs,description='',tree_type='ShaderNodeTree'):
-        self.t=bpy.data.node_groups.new('澄光 · '+name,tree_type)
+    def __init__(self,name,params,outputs,description='',tree_type='ShaderNodeTree',prefix='Moli · '):
+        self.t=bpy.data.node_groups.new(prefix+name,tree_type)
         self.t.description=description
         self.t.default_group_node_width=255
         self.inputs=params

@@ -100,7 +100,7 @@ def simulate(samples,dt,parameters):
 
 
 def create_action(cache,times,rows,step):
-    action=bpy.data.actions.new('澄光 · 果冻眼回弹')
+    action=bpy.data.actions.new('Moli · 果冻眼回弹')
     try:
         action['yyb_jelly_cache']=True
         slot=action.slots.new(id_type='OBJECT',name=cache.name)
