@@ -10,7 +10,7 @@
 
 ![移视、眨眼与光照演示](docs/demo.gif)
 
-> 自 2.0.0 起插件统一以 **Moli** 命名。升级 1.0 旧工程时仍会识别原有的「澄光」向量材质节点并原地升级；模块名 `yyb_jelly` 保持不变，旧工程无需改动。
+> 自 2.0.0 起统一以 **Moli** 命名：插件显示名、模块目录（`moli_eyes`）、发布包（`Moli_Eyes_2.0.zip`）、操作器与节点组均为 Moli。升级 1.0 旧工程时仍会识别原有的「澄光」向量材质节点并原地升级。
 
 ## 特性
 
@@ -30,9 +30,11 @@
 
 ## 安装
 
-1. 在本仓库的 **Releases** 中下载 `Jelly_Eyes_2.0.zip`，保留 ZIP 格式。
+1. 在本仓库的 **Releases** 中下载 `Moli_Eyes_2.0.zip`，保留 ZIP 格式。
 2. 打开 Blender 的 **编辑 → 偏好设置 → 插件**，从右上角菜单选择 **从磁盘安装**，选中这个 ZIP。
 3. 启用 **Moli · 果冻眼 | Jelly Eyes**。从 1.0 升级后，请保存工作并重启 Blender。
+
+> 若之前装过 1.0（模块名 `yyb_jelly`）或早期 2.0 预览包，请先在插件列表里停用并移除旧插件，再安装本包，避免新旧两个插件同时注册。
 
 ## 第一次绑定
 
@@ -68,11 +70,11 @@
 
 仓库根目录的七个 Python 文件组成插件，`docs/` 仅用于 README 展示，不参与打包。手动打包时：
 
-1. 新建 `yyb_jelly/` 文件夹，放入 `__init__.py`、`graph.py`、`motion.py`、`regions.py`、`spring.py`、`universal.py`、`vectors.py` 和 `LICENSE`。
-2. 将 `yyb_jelly/` 文件夹压缩为 `Jelly_Eyes_2.0.zip`（ZIP 内保留顶层 `yyb_jelly/` 目录）。
+1. 新建 `moli_eyes/` 文件夹，放入 `__init__.py`、`graph.py`、`motion.py`、`regions.py`、`spring.py`、`universal.py`、`vectors.py` 和 `LICENSE`。
+2. 将 `moli_eyes/` 文件夹压缩为 `Moli_Eyes_2.0.zip`（ZIP 内保留顶层 `moli_eyes/` 目录）。
 3. 在 Blender 偏好设置中通过 **从磁盘安装** 选择该 ZIP。
 
-保留 `yyb_jelly` 模块名可兼容旧版工程。
+模块目录名即插件在 Blender 里的注册路径，需保持为 `moli_eyes`；旧 `.blend` 工程里保存的节点组、修改器与自定义属性不依赖模块目录名，无需改动。
 
 ## 更新记录
 
@@ -80,9 +82,11 @@
 
 ## English quick start
 
-Download `Jelly_Eyes_2.0.zip` from **Releases**. In Blender 5.3, go to **Edit → Preferences → Add-ons → Install from Disk** and enable Jelly Eyes. In Object Mode, select the mesh, open **N → 果冻眼**, choose the iris material and click **绑定当前材质**. Play the timeline in Material Preview. Use **动作跟随 → 烘焙动作回弹** to bake secondary motion after adding or editing an animation.
+Download `Moli_Eyes_2.0.zip` from **Releases**. In Blender 5.3, go to **Edit → Preferences → Add-ons → Install from Disk** and enable Moli · Jelly Eyes. In Object Mode, select the mesh, open **N → 果冻眼**, choose the iris material and click **绑定当前材质**. Play the timeline in Material Preview. Use **动作跟随 → 烘焙动作回弹** to bake secondary motion after adding or editing an animation.
 
 The iris needs its own material region. Bind separate left and right materials individually. Automatic catchlight detection checks names and proximity on the same mesh.
+
+If you previously installed 1.0 (`yyb_jelly`) or an early 2.0 preview, disable and remove it before installing this package.
 
 ## 许可
 

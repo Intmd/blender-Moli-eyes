@@ -11,6 +11,8 @@ bl_info = {
 import bpy
 from . import motion, vectors, spring, universal, regions
 
+# 'yyb_jelly_version' 等自定义属性键会写入 .blend 工程数据，为兼容早期绑定过的工程保留原名。
+
 
 def legacy_controller(scene):
     obj=scene.objects.get(motion.CONTROL)
@@ -89,8 +91,8 @@ def bind_legacy(context):
         raise
 
 
-class YYBJELLY_OT_bind(bpy.types.Operator):
-    bl_idname='yyb_jelly.bind'
+class MOLIEYES_OT_bind(bpy.types.Operator):
+    bl_idname='moli_eyes.bind'
     bl_label='绑定当前眼睛材质'
     bl_description='自动测量选中材质的眼睛范围，添加独立的果冻眼修改器'
     bl_options={'REGISTER','UNDO'}
@@ -113,8 +115,8 @@ class YYBJELLY_OT_bind(bpy.types.Operator):
         return {'FINISHED'}
 
 
-class YYBJELLY_OT_unbind(bpy.types.Operator):
-    bl_idname='yyb_jelly.unbind'
+class MOLIEYES_OT_unbind(bpy.types.Operator):
+    bl_idname='moli_eyes.unbind'
     bl_label='解除当前绑定'
     bl_description='移除当前虹膜的果冻眼修改器及专用缓存，恢复原有网格和 UV'
     bl_options={'REGISTER','UNDO'}
@@ -126,8 +128,8 @@ class YYBJELLY_OT_unbind(bpy.types.Operator):
         return {'FINISHED'}
 
 
-class YYBJELLY_OT_kick(bpy.types.Operator):
-    bl_idname='yyb_jelly.kick'
+class MOLIEYES_OT_kick(bpy.types.Operator):
+    bl_idname='moli_eyes.kick'
     bl_label='从当前帧回弹'
     bl_description='以当前帧为新的单次回弹起点。播放时间轴或向后拖动查看'
     bl_options={'REGISTER','UNDO'}
@@ -140,8 +142,8 @@ class YYBJELLY_OT_kick(bpy.types.Operator):
         return {'FINISHED'}
 
 
-class YYBJELLY_OT_bake(bpy.types.Operator):
-    bl_idname='yyb_jelly.bake'
+class MOLIEYES_OT_bake(bpy.types.Operator):
+    bl_idname='moli_eyes.bake'
     bl_label='烘焙动作回弹'
     bl_description='按预览范围或场景范围采样头、眼骨骼、手动注视与眨眼，在独立动作中保存弹性偏移。修改动作后可重新烘焙'
     bl_options={'REGISTER','UNDO'}
@@ -158,8 +160,8 @@ class YYBJELLY_OT_bake(bpy.types.Operator):
         return {'FINISHED'}
 
 
-class YYBJELLY_OT_clear(bpy.types.Operator):
-    bl_idname='yyb_jelly.clear'
+class MOLIEYES_OT_clear(bpy.types.Operator):
+    bl_idname='moli_eyes.clear'
     bl_label='清除回弹缓存'
     bl_description='清除本插件烘焙的附加动作'
     bl_options={'REGISTER','UNDO'}
@@ -174,8 +176,8 @@ class YYBJELLY_OT_clear(bpy.types.Operator):
         return {'FINISHED'}
 
 
-class YYBJELLY_OT_reset(bpy.types.Operator):
-    bl_idname='yyb_jelly.reset'
+class MOLIEYES_OT_reset(bpy.types.Operator):
+    bl_idname='moli_eyes.reset'
     bl_label='恢复默认参数'
     bl_description='还原待机、手动注视、弹性和采样参数，暂停叠加缓存'
     bl_options={'REGISTER','UNDO'}
@@ -218,20 +220,20 @@ def material_picker(layout,context):
         if universal.bound(obj,suggested):
             layout.label(text='已绑定 '+suggested.name+'，选中后调节',icon='CHECKMARK')
         else:
-            op=layout.operator('yyb_jelly.bind',text='绑定推荐虹膜  '+suggested.name,icon='HIDE_OFF')
+            op=layout.operator('moli_eyes.bind',text='绑定推荐虹膜  '+suggested.name,icon='HIDE_OFF')
             op.suggested=True
             op.auto_glints=auto
     row=layout.row()
     row.scale_y=1.18
-    op=row.operator('yyb_jelly.bind',text='绑定当前材质  '+active.name,icon='LINKED')
+    op=row.operator('moli_eyes.bind',text='绑定当前材质  '+active.name,icon='LINKED')
     op.auto_glints=auto
     if legacy_source(obj):
-        layout.operator('yyb_jelly.bind',text='同时升级 1.0 旧版向量材质',icon='NODETREE').legacy=True
+        layout.operator('moli_eyes.bind',text='同时升级 1.0 旧版向量材质',icon='NODETREE').legacy=True
 
 
-class YYBJELLY_PT_controls(bpy.types.Panel):
+class MOLIEYES_PT_controls(bpy.types.Panel):
     bl_label='Moli · 果冻眼'
-    bl_idname='YYBJELLY_PT_controls'
+    bl_idname='MOLIEYES_PT_controls'
     bl_space_type='VIEW_3D'
     bl_region_type='UI'
     bl_category='果冻眼'
@@ -263,19 +265,19 @@ class YYBJELLY_PT_controls(bpy.types.Panel):
         box=col.box()
         box.label(text='弹簧',icon='FORCE_HARMONIC')
         fields(box,ctrl,['frequency','damping','impulse'])
-        box.operator('yyb_jelly.kick',icon='PLAY')
+        box.operator('moli_eyes.kick',icon='PLAY')
         if ctrl['hit']>-10000:box.label(text=f"回弹起点  {ctrl['hit']:.1f} 帧")
-        layout.operator('yyb_jelly.reset',icon='LOOP_BACK')
-        if generic:layout.operator('yyb_jelly.unbind',icon='UNLINKED')
+        layout.operator('moli_eyes.reset',icon='LOOP_BACK')
+        if generic:layout.operator('moli_eyes.unbind',icon='UNLINKED')
 
 
-class YYBJELLY_PT_spring(bpy.types.Panel):
+class MOLIEYES_PT_spring(bpy.types.Panel):
     bl_label='动作跟随'
-    bl_idname='YYBJELLY_PT_spring'
+    bl_idname='MOLIEYES_PT_spring'
     bl_space_type='VIEW_3D'
     bl_region_type='UI'
     bl_category='果冻眼'
-    bl_parent_id='YYBJELLY_PT_controls'
+    bl_parent_id='MOLIEYES_PT_controls'
 
     @classmethod
     def poll(cls,context):return control(context.scene) is not None
@@ -288,20 +290,20 @@ class YYBJELLY_PT_spring(bpy.types.Panel):
         if scene.use_preview_range:
             layout.label(text=f'预览范围  {scene.frame_preview_start} – {scene.frame_preview_end}')
         else:layout.label(text=f'场景范围  {scene.frame_start} – {scene.frame_end}')
-        layout.operator('yyb_jelly.bake',icon='ACTION')
+        layout.operator('moli_eyes.bake',icon='ACTION')
         if ctrl.get('range'):
             fields(layout,ctrl,['use_bake'])
             layout.label(text=ctrl['range'])
-            layout.operator('yyb_jelly.clear',icon='X')
+            layout.operator('moli_eyes.clear',icon='X')
 
 
-class YYBJELLY_PT_lighting(bpy.types.Panel):
+class MOLIEYES_PT_lighting(bpy.types.Panel):
     bl_label='角膜与主光'
-    bl_idname='YYBJELLY_PT_lighting'
+    bl_idname='MOLIEYES_PT_lighting'
     bl_space_type='VIEW_3D'
     bl_region_type='UI'
     bl_category='果冻眼'
-    bl_parent_id='YYBJELLY_PT_controls'
+    bl_parent_id='MOLIEYES_PT_controls'
     bl_options={'DEFAULT_CLOSED'}
 
     @classmethod
@@ -318,9 +320,9 @@ class YYBJELLY_PT_lighting(bpy.types.Panel):
                 self.layout.prop(n.inputs[name],'default_value',text=name,slider=True)
 
 
-class YYBJELLY_PT_material(bpy.types.Panel):
+class MOLIEYES_PT_material(bpy.types.Panel):
     bl_label='Moli · 果冻眼'
-    bl_idname='YYBJELLY_PT_material'
+    bl_idname='MOLIEYES_PT_material'
     bl_space_type='PROPERTIES'
     bl_region_type='WINDOW'
     bl_context='material'
@@ -335,16 +337,16 @@ class YYBJELLY_PT_material(bpy.types.Panel):
         ctrl=current(context)
         if ctrl:
             fields(layout,ctrl,['enabled','amount','idle'])
-            if ctrl.get('yyb_jelly_version')==3:layout.operator('yyb_jelly.unbind')
+            if ctrl.get('yyb_jelly_version')==3:layout.operator('moli_eyes.unbind')
         else:
             layout.prop(context.window_manager,'jelly_auto_glints')
-            op=layout.operator('yyb_jelly.bind',text='绑定当前材质  '+context.material.name,icon='HIDE_OFF')
+            op=layout.operator('moli_eyes.bind',text='绑定当前材质  '+context.material.name,icon='HIDE_OFF')
             op.auto_glints=context.window_manager.jelly_auto_glints
         layout.label(text='完整设置在 3D 视图 → N → 果冻眼')
 
 
-CLASSES=(YYBJELLY_OT_bind,YYBJELLY_OT_unbind,YYBJELLY_OT_kick,YYBJELLY_OT_bake,YYBJELLY_OT_clear,
-         YYBJELLY_OT_reset,YYBJELLY_PT_controls,YYBJELLY_PT_spring,YYBJELLY_PT_lighting,YYBJELLY_PT_material)
+CLASSES=(MOLIEYES_OT_bind,MOLIEYES_OT_unbind,MOLIEYES_OT_kick,MOLIEYES_OT_bake,MOLIEYES_OT_clear,
+         MOLIEYES_OT_reset,MOLIEYES_PT_controls,MOLIEYES_PT_spring,MOLIEYES_PT_lighting,MOLIEYES_PT_material)
 
 
 def register():
